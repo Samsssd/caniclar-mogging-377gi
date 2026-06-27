@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+
+  /* Warm paper base */
+  --color-paper: #fdf6ea;
+  --color-paper-deep: #f7ebd6;
+  --color-ink: #20140b;
+  --color-ink-soft: #51443a;
+  --color-ink-faint: #8a776a;
+
+  /* Sun / heat scale */
+  --color-sun-50: #fff8ed;
+  --color-sun-100: #ffeed4;
+  --color-sun-200: #ffd9a8;
+  --color-sun-300: #ffbe70;
+  --color-sun-400: #ff9a37;
+  --color-sun-500: #ff7d11;
+  --color-sun-600: #f15f07;
+  --color-sun-700: #c74607;
+  --color-sun-800: #9e3710;
+  --color-sun-900: #7f3010;
+
+  --color-ember: #e23b1f;
+  --color-ember-deep: #b3260f;
+
+  /* Cooling / prevention relief */
+  --color-cool-300: #5eead4;
+  --color-cool-400: #2dd4bf;
+  --color-cool-500: #14b8a6;
+  --color-cool-600: #0d9488;
+  --color-cool-700: #0f766e;
+
+  /* Sand surfaces */
+  --color-sand-100: #f3e8d6;
+  --color-sand-200: #e7d4b8;
+  --color-sand-300: #d8bd96;
+
+  --color-night: #160d06;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-sun-300);
+  color: var(--color-ink);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand-300);
+  border-radius: 999px;
+  border: 2px solid var(--color-paper-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-sun-400);
+}
+
+/* ---- Distinctive utilities ---- */
+
+/* Soft sun-glow backdrop */
+.sun-glow {
+  background:
+    radial-gradient(60% 60% at 80% 0%, rgba(255, 138, 47, 0.55) 0%, rgba(255, 138, 47, 0) 70%),
+    radial-gradient(50% 50% at 0% 100%, rgba(241, 95, 7, 0.4) 0%, rgba(241, 95, 7, 0) 70%);
+}
+
+.heat-radial {
+  background: radial-gradient(circle at 50% 120%, rgba(255, 125, 17, 0.9) 0%, rgba(226, 59, 31, 0.85) 35%, rgba(179, 38, 15, 0.92) 75%);
+}
+
+/* Glass card */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+.glass-dark {
+  background: rgba(32, 20, 11, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Grain overlay */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Animated marquee for the heat ticker */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Slow sun rotation */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+/* Gentle pulse for vigilance dot */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 125, 17, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(255, 125, 17, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 125, 17, 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+/* Shimmer skeleton */
+@keyframes shimmer {
+  0% { background-position: -800px 0; }
+  100% { background-position: 800px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--color-sand-100) 25%, var(--color-paper-deep) 50%, var(--color-sand-100) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
 }
